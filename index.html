@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nosso Amor 💕</title>
+
+<style>
+  :root{
+    --bg: #ffd6e8;
+    --pink: #ff6fb9;
+    --accent: #ff4fa3;
+    --card: #fff1f7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(180deg,#ffe7f3 0%, #ffd6e8 100%);
+    color:var(--accent);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* START SCREEN */
+  #startScreen{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:18px; z-index:50;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.0));
+  }
+  #startScreen h1{
+    font-size:34px; color:var(--pink);
+    text-shadow:0 6px 18px rgba(255,160,200,0.25); margin:0;
+  }
+  .startBtn{
+    margin-top:6px;
+    background:linear-gradient(135deg,#ff83be,#ff5f9e);
+    color:white; border:none; padding:14px 34px; font-size:18px;
+    border-radius:30px; cursor:pointer; box-shadow:0 10px 30px rgba(255,110,170,0.25);
+  }
+  .startBtn:hover{ transform:translateY(-3px) }
+
+  /* MAIN */
+  #mainContent{ display:none; padding-bottom:100px; }
+  header{ padding:28px 10px 0; text-align:center }
+  header h2{
+    margin:0; font-size:30px; color:var(--pink);
+    text-shadow:0 6px 18px rgba(255,180,210,0.25);
+  }
+
+  .gallery{
+    display:flex; gap:28px; justify-content:center; align-items:flex-start;
+    flex-wrap:wrap; padding:38px 28px 10px; max-width:1200px; margin:0 auto;
+  }
+
+  .card{
+    width:260px; height:340px; background:var(--card); border-radius:22px;
+    box-shadow: 0 8px 26px rgba(255,140,180,0.14); overflow:hidden;
+    cursor:pointer; position:relative; transition: transform .18s ease, box-shadow .18s ease;
+    display:flex; align-items:center; justify-content:center; padding:18px; text-align:center;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 18px 36px rgba(255,120,170,0.17) }
+
+  .card img{ width:100%; height:100%; object-fit:cover; border-radius:14px; display:block; }
+
+  .card .card-text{
+    color: #d95589; font-size:16px; line-height:1.6;
+  }
+
+  .center{ display:flex; justify-content:center; margin-top:28px; }
+  .secretBtn{
+    background:linear-gradient(135deg,#ff5f9e,#ff83be);
+    border:none; padding:18px 46px; color:#fff; font-size:20px;
+    border-radius:40px; cursor:pointer; box-shadow:0 16px 40px rgba(255,110,170,0.18);
+  }
+  .secretBtn:hover{ transform:translateY(-4px) }
+
+  /* POPUP */
+  .overlay{ position:fixed; inset:0; background: rgba(0,0,0,0.32);
+    display:none; justify-content:center; align-items:center; z-index:80; padding:20px; backdrop-filter: blur(3px);
+  }
+  .modal{ width:100%; max-width:520px; background:white; border-radius:18px; padding:20px;
+    box-shadow:0 20px 50px rgba(255,100,160,0.15); text-align:center;
+  }
+  .modal img{ width:100%; max-height:380px; object-fit:cover; border-radius:12px; margin-bottom:14px; }
+  .modal p{ color:#d24b81; font-size:17px; line-height:1.5; margin:0 6px; }
+  .closeBtn{ margin-top:14px; background:linear-gradient(135deg,#ff6fb9,#ff3d9d); color:white;
+    border:none; padding:10px 20px; border-radius:12px; cursor:pointer; font-weight:600;
+  }
+
+  /* POPUP FINAL */
+  .overlay-final{ position:fixed; inset:0; display:none; justify-content:center; align-items:center; z-index:90;
+    background:rgba(255,175,200,0.22); backdrop-filter: blur(4px) }
+  .finalCard{ width:90%; max-width:480px; background: #fff6fb; border-radius:20px; padding:26px; text-align:center;
+    box-shadow:0 20px 60px rgba(255,110,170,0.12)
+  }
+  .finalCard h3{ color:var(--pink); margin:0 0 10px; }
+  .finalCard p{ color:#c94f82; line-height:1.6 }
+
+  /* hearts */
+  .heart{ position:fixed; bottom:-20px; font-size:22px; pointer-events:none;
+    animation: rise 4.8s linear forwards; opacity:0.95; z-index:200; }
+  @keyframes rise{ from{ transform: translateY(0) rotate(0deg); } to{ transform: translateY(-130vh) rotate(20deg); opacity:0; } }
+
+  @media (max-width:880px){ .gallery{ gap:18px; padding:20px } .card{ width:200px; height:280px } }
+  @media (max-width:520px){ .card{ width:160px; height:220px } header h2{ font-size:22px } }
+
+</style>
+</head>
+<body>
+
+  <!-- START -->
+  <div id="startScreen">
+    <h1>Feliz 1 Ano, meu amor 💗</h1>
+    <button class="startBtn" id="startBtn">Clique para começar 💞</button>
+  </div>
+
+  <!-- MAIN -->
+  <div id="mainContent">
+    <audio id="music" loop preload="auto">
+      <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+      <h2>Minhas Fotos Favoritas Nossas 💌</h2>
+    </header>
+
+    <main class="gallery" role="list">
+      <!-- CARD 1: cartinha (texto) -->
+      <div class="card" role="listitem" data-id="1" aria-label="Nossa primeira fotinha" onclick="openPhotoPopup(1)">
+        <div class="card-text">"Nossa primeira fotinha hehe"</div>
+      </div>
+
+      <!-- CARD 2: foto1.jpg -->
+      <div class="card" role="listitem" data-id="2" aria-label="Foto 1" onclick="openPhotoPopup(2)">
+        <img src="foto1.jpg" alt="Foto nossa 1">
+      </div>
+
+      <!-- CARD 3: foto2.jpg -->
+      <div class="card" role="listitem" data-id="3" aria-label="Foto 2" onclick="openPhotoPopup(3)">
+        <img src="foto2.jpg" alt="Foto nossa 2">
+      </div>
+
+      <!-- CARD 4: foto3.jpg (agora existe) -->
+      <div class="card" role="listitem" data-id="4" aria-label="Foto 3" onclick="openPhotoPopup(4)">
+        <img src="foto3.jpg" alt="Foto nossa 3">
+      </div>
+    </main>
+
+    <div class="center">
+      <button class="secretBtn" id="openSecret">Abrir o Segredo Final 💖</button>
+    </div>
+  </div>
+
+  <!-- POPUP para fotos/textos -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <img id="modalImage" src="" alt="" style="display:none">
+      <p id="modalText"></p>
+      <button class="closeBtn" id="closeModal">Fechar</button>
+    </div>
+  </div>
+
+  <!-- POPUP FINAL -->
+  <div class="overlay-final" id="overlayFinal">
+    <div class="finalCard" role="dialog" aria-modal="true">
+      <h3>✨ Uma Mensagem Especial ✨</h3>
+      <p id="finalText">Muitas mulheres são boas esposas, mas você é a melhor de todas. 💕</p>
+      <div style="margin-top:18px">
+        <button class="closeBtn" id="closeFinal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* dados cards — atualizados para incluir foto3 */
+  const cards = {
+    1: { type: "text", text: "Nossa primeira fotinha juntos… eu amo tanto isso 😭💗" },
+    2: { type: "image", src: "foto1.jpg", text: "Nossa primeira fotinha juntos hehehe" },
+    3: { type: "image", src: "foto2.jpg", text: "Nossa primeira fotinha de beijinho" },
+    4: { type: "image", src: "foto3.jpg", text: "Minha foto favorita sua — perfeita em todos os jeitos 💗" }
+  };
+
+  /* elementos */
+  const startBtn = document.getElementById("startBtn");
+  const startScreen = document.getElementById("startScreen");
+  const mainContent = document.getElementById("mainContent");
+  const music = document.getElementById("music");
+
+  const overlay = document.getElementById("overlay");
+  const modalImage = document.getElementById("modalImage");
+  const modalText = document.getElementById("modalText");
+  const closeModal = document.getElementById("closeModal");
+
+  const overlayFinal = document.getElementById("overlayFinal");
+  const openSecret = document.getElementById("openSecret");
+  const closeFinal = document.getElementById("closeFinal");
+
+  /* iniciar (tela inicial -> principal) */
+  startBtn.addEventListener("click", () => {
+    startScreen.style.display = "none";
+    mainContent.style.display = "block";
+
+    music.currentTime = 0;
+    const p = music.play(); // user-initiated click allows autoplay in most browsers
+    if (p !== undefined) { p.catch(()=>{}); }
+  });
+
+  /* abrir popup (id 1..4) */
+  function openPhotoPopup(id){
+    const info = cards[id];
+    if(!info) return;
+
+    if(info.type === "image"){
+      modalImage.src = info.src;
+      modalImage.style.display = "block";
+      modalImage.alt = info.text || "Foto";
+      modalText.innerText = info.text || "";
+    } else {
+      modalImage.style.display = "none";
+      modalImage.src = "";
+      modalText.innerText = info.text || "";
+    }
+
+    overlay.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+
+  closeModal.addEventListener("click", closePhotoPopup);
+  overlay.addEventListener("click", (e) => { if(e.target === overlay) closePhotoPopup(); });
+  function closePhotoPopup(){
+    overlay.style.display = "none";
+    modalImage.src = "";
+    modalImage.style.display = "none";
+    modalText.innerText = "";
+    document.body.style.overflow = "auto";
+  }
+
+  /* segredo final popup */
+  openSecret.addEventListener("click", () => {
+    overlayFinal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    createHearts(22);
+  });
+
+  closeFinal.addEventListener("click", () => {
+    overlayFinal.style.display = "none";
+    document.body.style.overflow = "auto";
+  });
+
+  overlayFinal.addEventListener("click", (e) => {
+    if(e.target === overlayFinal){ overlayFinal.style.display = "none"; document.body.style.overflow = "auto"; }
+  });
+
+  /* chuva de corações */
+  function createHearts(count = 18){
+    for(let i=0;i<count;i++){
+      setTimeout(()=>{
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💗";
+        h.style.left = (5 + Math.random()*90) + "vw";
+        const size = 14 + Math.random()*26;
+        h.style.fontSize = size + "px";
+        h.style.opacity = (0.6 + Math.random()*0.4);
+        h.style.animationDuration = (3.5 + Math.random()*2.4) + "s";
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 7000);
+      }, i*120);
+    }
+  }
+
+  /* ESC fecha */
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape"){
+      if(overlay.style.display === "flex") closePhotoPopup();
+      if(overlayFinal.style.display === "flex"){ overlayFinal.style.display = "none"; document.body.style.overflow = "auto"; }
+    }
+  });
+
+  /* impede arrastar imagens */
+  document.addEventListener("dragstart", (e) => { if(e.target.tagName === "IMG") e.preventDefault(); });
+
+</script>
+</body>
+</html>
